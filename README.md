@@ -1,8 +1,10 @@
 # LAYOVER
 
-[Open the luggage tour](https://layover-luggage.tranquilcoot129.chatgpt.site/) · [Build checks](https://github.com/jatindevz/layover-luggage/actions/workflows/storefront.yml)
+[Open the luggage tour](https://layover-luggage.vercel.app/) · [Build checks](https://github.com/jatindevz/layover-luggage/actions/workflows/storefront.yml)
 
 Open a carry-on to discover a miniature Tokyo. Scroll on to Amalfi and Iceland, pack the case, then compare three sizes and nine finishes. Drag a case to turn it or use the arrow keys when the case has focus. Home resets the view.
+
+[![LAYOVER home page with the orange Cabin 01 suitcase](docs/layover.jpg)](https://layover-luggage.vercel.app/)
 
 Built with AI · Vibe coded. This is an interactive luggage concept. Prices, capacities and specifications are illustrative. Your bag stays in the browser. The demo takes no payments or orders.
 
