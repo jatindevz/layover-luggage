@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAYOVER — The world fits inside</title>
+<meta name="description" content="Open a suitcase and explore miniature Tokyo, Amalfi and Iceland. Find a carry-on, weekender or check-in case for your next trip.">
+<meta name="theme-color" content="#fff0dd">
+<link rel="icon" type="image/svg+xml" href="./art/wing.svg">
+<link rel="preload" href="./lib/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./lib/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./art/0.webp" as="image">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="wings" viewBox="0 0 91 36"><path fill="currentColor" d="M0 1h91l-4.8 9H10zm13.7 12.5h71L80 22.3H23.5zm13.5 12.4h51L73.5 35H37.2z"/></symbol>
+ <symbol id="plane" viewBox="0 0 68 48"><path fill="currentColor" d="m3 12 6-1 11 8 10-1L16 1h8l22 16 14 1q13 3 0 7l-14 1-22 19h-8l14-18-10-1-11 8-6-1 7-10z"/></symbol>
+ <symbol id="bag" viewBox="0 0 28 28"><path d="M5 8h18l2 16H3zM9 10V7a5 5 0 0 1 10 0v3"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="globe" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25"/><ellipse cx="27" cy="27" rx="12.5" ry="25"/><path d="M27 2v50M2 27h50M6 14h42M6 40h42"/></symbol>
+ <symbol id="orbit" viewBox="0 0 40 24"><ellipse cx="20" cy="12" rx="18.4" ry="7.6" transform="rotate(-13 20 12)"/><circle cx="20" cy="12" r="2.7" fill="currentColor"/></symbol>
+ <symbol id="mouse" viewBox="0 0 22 30"><rect x="2" y="2" width="18" height="26" rx="9"/><path d="M11 8v5"/></symbol>
+</svg>
+<a class="skip" href="#collection">Skip to collection</a>
+<header class="mast">
+ <a class="brand" href="#departure" aria-label="Layover home"><svg><use href="#wings"/></svg>Layover</a>
+ <nav id="nav" aria-label="Main">
+  <a href="#tokyo">The journey</a>
+  <a href="#collection">Collection</a>
+  <button data-dialog="story">Our story</button>
+ </nav>
+ <div class="tools">
+  <button class="bagBtn" data-dialog="cart" aria-haspopup="dialog"><svg><use href="#bag"/></svg>Bag (<span id="count">0</span>)</button>
+  <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main>
+<section id="journey" aria-label="Luggage collection">
+ <div class="anchors" aria-hidden="true"><i id="departure"></i><i id="tokyo"></i><i id="amalfi"></i><i id="iceland"></i><i id="pack"></i><i id="collection"></i></div>
+ <div class="screen">
+  <div class="flight" aria-hidden="true">
+   <svg viewBox="0 0 1000 420" preserveAspectRatio="none"><path id="route" d="M299 288C129 285 109 402 232 382C315 369 404 111 704 203S695 85 906 46" stroke="currentColor" stroke-dasharray="6 5" stroke-width="1.45" fill="none" vector-effect="non-scaling-stroke"/></svg>
+   <svg class="jet"><use href="#plane"/></svg>
+  </div>
+  <div class="track" aria-hidden="true"><div></div></div>
+  <div class="baggage" aria-hidden="true" hidden>
+   <div><img alt="" src="./art/5-1.webp" width="1152" height="1152"><img alt="" src="./art/5-2.webp" width="1152" height="1152"></div>
+  </div>
+  <div id="shadow" aria-hidden="true"></div>
+  <div id="stage">
+   <div id="view">
+    <img id="poster" alt="" draggable="false" src="./art/0.webp" width="1152" height="1152">
+    <canvas id="scene" aria-hidden="true"></canvas>
+   </div>
+   <div id="drag" tabindex="0" role="group" aria-label="3D luggage. Drag to rotate, or use the arrow keys. Press Home to reset."></div>
+  </div>
+  <div class="copy hero">
+   <div class="micro"><svg><use href="#plane"/></svg> Cabin series <span>/</span> 01</div>
+   <h1>The world<br>fits<br> inside<span>.</span></h1>
+   <a href="#collection" class="cta">Explore collection</a>
+  </div>
+  <div class="copy destination" hidden>
+   <div class="micro"><svg><use href="#plane"/></svg><span id="airport"></span></div>
+   <h2><span id="city"></span><em>.</em></h2>
+   <div class="stamp" aria-hidden="true">
+    <svg class="globe"><use href="#globe"/></svg>
+    <svg class="map" viewBox="0 0 185 74"><path d="M0 42 Q57 -13 146 42" stroke-width="1.4" stroke-dasharray="4 4" stroke="currentColor" fill="none"/><use href="#plane" x="55" y="2" width="32" height="31" transform="rotate(-6 71 14)"/><path fill="var(--orange)" d="M146 53Q126 32 146 27Q166 32 146 53"/><circle cx="146" cy="36" r="3" fill="var(--paper)"/></svg>
+   </div>
+   <div class="places" aria-label="Choose a destination"><a href="#tokyo">Tokyo</a><a href="#amalfi">Amalfi</a><a href="#iceland">Iceland</a></div>
+  </div>
+  <div class="copy pack" hidden>
+   <div class="micro"><svg><use href="#plane"/></svg> Packing list</div>
+   <h2>Ready<br> to go<span>.</span></h2>
+   <p>Two shirts, a wash bag, headphones and a camera. All five pieces fit in the cabin case.</p>
+   <a class="cta" href="#collection">Choose a case</a>
+  </div>
+  <div class="copy shop" hidden>
+   <div class="micro"><svg><use href="#plane"/></svg> The collection</div>
+   <h2><span id="modelTitle"></span><em>.</em></h2>
+   <div id="choices" class="choices" role="group" aria-label="Case size"></div>
+   <p id="summary"></p>
+   <div class="swatches" role="group" aria-label="Color"><div id="colors"></div><span id="shade"></span></div>
+   <div class="purchase"><button class="cta" id="add">Add to bag</button><strong id="amount"></strong></div>
+   <button id="details" data-dialog="specs">Size &amp; details</button>
+  </div>
+  <div id="flyover" aria-hidden="true"><div class="vapour"></div><div class="gate">
+    <div class="seal">
+     <strong id="stampLabel"></strong>
+     <svg><use href="#plane"/></svg>
+     <span id="stampCode"></span>
+     <b id="stampPlace"></b>
+    </div>
+   </div></div>
+  <div class="journey-tools">
+   <div class="chapter"><span id="progress">01 / 06</span><div class="steps" aria-label="Jump to a scene"></div></div>
+   <div class="rule"></div>
+   <a class="go" href="#tokyo"><svg><use href="#mouse"/></svg><span>Scroll to open</span></a>
+   <div class="rule"></div>
+   <button id="rotate" title="Rotate the luggage"><svg><use href="#orbit"/></svg><span>Drag to rotate</span></button>
+   <button class="motion" id="motion" aria-label="Motion" role="switch" aria-checked="true" title="Pause motion"><span></span></button>
+  </div>
+ </div>
+</section>
+<footer>
+ <div class="ticket">
+  <div class="pass"><span>Layover air &nbsp; / &nbsp; Boarding pass</span><strong>Where to next<span>?</span></strong></div>
+  <div class="routes"><a href="#tokyo">HND <span>Tokyo</span></a><a href="#amalfi">NAP <span>Amalfi</span></a><a href="#iceland">KEF <span>Iceland</span></a></div>
+  <a href="#departure" class="stub"><span class="barcode"></span>Back to departure</a>
+ </div>
+ <div class="fine"><a class="brand" href="#departure" aria-label="Layover home"><svg><use href="#wings"/></svg>Layover</a><span>Concept store · Sample products &amp; prices</span><button data-dialog="story">Our story</button></div>
+</footer>
+</main>
+<dialog aria-labelledby="heading"><div class="panel">
+ <div class="panelHead"><svg><use href="#wings"/></svg><button id="dismiss" aria-label="Close dialog"><svg><use href="#close"/></svg></button></div>
+ <h2 id="heading"></h2>
+ <div id="contents"></div>
+</div></dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

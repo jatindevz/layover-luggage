@@ -1,0 +1,15 @@
+{
+  "name": "layover-luggage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive 3D luggage collection with miniature travel destinations",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && python3 -m http.server 5192 -b 127.0.0.1 -d dist",
+    "dev": "npm start",
+    "test": "npm run build && node --test tests/*.mjs",
+    "check": "npm test"
+  }
+}
