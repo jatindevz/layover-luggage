@@ -37,9 +37,6 @@ p,
 figure {
   margin: 0;
 }
-body {
-  min-width: 300px;
-}
 button,
 a {
   font: inherit;
@@ -1157,6 +1154,54 @@ dialog::backdrop {
   }
   .row {
     font-size: 0.9rem;
+  }
+}
+/* A phone's embedded portfolio player can be narrower than the phone. */
+@media (max-width: 360px) {
+  :root {
+    --gutter: 4vw;
+  }
+  .brand {
+    font-size: min(5.6vw, 1.15rem);
+  }
+  .journey-tools {
+    gap: 1.6vw;
+    justify-content: space-between;
+  }
+  .journey-tools .rule,
+  .go svg {
+    display: none;
+  }
+  .go {
+    text-align: center;
+    line-height: 1.15;
+  }
+  .motion {
+    flex-shrink: 0;
+  }
+  .choices {
+    gap: 2vw;
+    justify-content: center;
+  }
+  .choices button {
+    padding-inline: 3vw;
+  }
+  .purchase {
+    gap: 3vw;
+  }
+  .purchase .cta {
+    padding-inline: 6vw;
+  }
+}
+@media (max-width: 280px) {
+  .bagBtn svg {
+    display: none;
+  }
+  .steps a {
+    width: 7vw;
+  }
+  .choices button {
+    padding-inline: 2vw;
   }
 }
 @media (max-height: 690px) {
