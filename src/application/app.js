@@ -309,10 +309,10 @@ function paint(p) {
   }
   belt.firstElementChild.style.transform = 'translateX(' + q * 10 + '%)'
   belt.style.top = (small ? 73 : 75) + '%'
-  const base = small ? Math.min(w * 1.42, h * (h < 716 ? 0.608 : 0.674)) : Math.min(h * 1.203, w * 0.964)
+  const base = small ? Math.min(w * 1.42, h * (h < 410 ? 0.558 : h < 716 ? 0.608 : 0.674)) : Math.min(h * 1.203, w * 0.964)
   const display = small ? Math.min(w * 1.216, h * 0.69) : Math.min(w * 0.779, h * 1.034)
   const shopSize = small
-    ? Math.min(w * 1.077, h * (h <= 690 ? 0.478 : 0.547))
+    ? Math.min(w * 1.077, h * (h < 410 ? 0.431 : h <= 690 ? 0.478 : 0.547))
     : Math.min(h * 1.124, w * 0.89)
   const width = mix(mix(base, display, turn), shopSize, shop)
   let cx = w * (small ? 0.509 : mix(mix(0.636, 0.686, turn), 0.692, shop))

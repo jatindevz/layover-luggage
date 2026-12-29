@@ -1230,6 +1230,52 @@ dialog::backdrop {
     min-height: 42px;
   }
 }
+@media (max-width: 260px), (max-width: 360px) and (max-height: 480px) {
+  :root {
+    --bar: 40px;
+    font-size: 13px;
+  }
+  .copy .micro,
+  .pack p {
+    display: none;
+  }
+  .hero h1 {
+    font-size: min(16vw, 8.3svh);
+  }
+  .hero .cta {
+    top: calc(76svh - var(--bar));
+    padding-inline: 1rem;
+    min-height: 32px;
+  }
+  .places {
+    gap: 4vw;
+  }
+  .journey-tools {
+    min-height: 40px;
+  }
+  .steps a {
+    width: 6.5vw;
+  }
+  .shop .choices,
+  .purchase {
+    margin-top: 1.6svh;
+  }
+  .choices button,
+  .purchase .cta {
+    min-height: 30px;
+    padding-block: 0.45em;
+  }
+  .swatches {
+    margin-top: 35svh;
+  }
+  #colors {
+    gap: 8px;
+  }
+  #colors button {
+    width: 22px;
+    height: 22px;
+  }
+}
 @media (min-width: 761px) and (max-height: 690px) {
   .shop .swatches {
     margin-top: 1rem;
